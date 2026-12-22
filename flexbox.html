@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flexbox Layout</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      color: #1f2933;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      background-color: #102a43;
+      color: #ffffff;
+      padding: 16px 32px;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #d9e2ec;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-btn {
+      background-color: #2b6cb0;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 48px 24px;
+      background-color: #ffffff;
+      border-bottom: 1px solid #d9e2ec;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      color: #102a43;
+    }
+
+    .hero p {
+      max-width: 600px;
+      color: #52606d;
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      background-color: #2b6cb0;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background-color: #e6eef6;
+      color: #102a43;
+      border: 1px solid #bcccdc;
+      border-radius: 6px;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+
+    .page-body {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 24px;
+      width: 100%;
+      max-width: 1140px;
+      margin: 28px auto;
+      padding: 0 24px;
+      flex: 1;
+    }
+
+    .sidebar {
+      flex: 1 1 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background-color: #ffffff;
+      border: 1px solid #d9e2ec;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .sidebar a {
+      color: #334e68;
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background-color: #f8fafc;
+    }
+
+    .sidebar a:hover {
+      background-color: #e6eef6;
+    }
+
+    .main-content {
+      flex: 3 1 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .stat-box {
+      flex: 1 1 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background-color: #ffffff;
+      border: 1px solid #d9e2ec;
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .stat-value {
+      font-size: 26px;
+      font-weight: bold;
+      color: #2b6cb0;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: #52606d;
+    }
+
+    .card-grid {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: stretch;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .card {
+      flex: 1 1 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background-color: #ffffff;
+      border: 1px solid #d9e2ec;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card h3 {
+      color: #102a43;
+      font-size: 18px;
+    }
+
+    .card p {
+      color: #52606d;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid #edf2f7;
+    }
+
+    .tag {
+      background-color: #e6eef6;
+      color: #2b6cb0;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+
+    .card-link {
+      color: #2b6cb0;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .footer {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background-color: #102a43;
+      color: #d9e2ec;
+      padding: 20px 32px;
+      margin-top: 24px;
+      font-size: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: row;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: #d9e2ec;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">FlexSite</div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Projects</a></li>
+      <li><a href="#">Articles</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <button class="nav-btn">Sign In</button>
+  </header>
+
+  <section class="hero">
+    <h1>Multi-Section Flexbox Page</h1>
+    <p>Header, hero banner, sidebar, stats bar, card grid, and footer built with HTML and CSS.</p>
+    <div class="hero-actions">
+      <button class="btn-primary">Get Started</button>
+      <button class="btn-secondary">View More</button>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <aside class="sidebar">
+      <h2>Menu</h2>
+      <a href="#">Overview</a>
+      <a href="#">Templates</a>
+      <a href="#">Components</a>
+      <a href="#">Saved Items</a>
+      <a href="#">Settings</a>
+    </aside>
+
+    <main class="main-content">
+      <section class="stats-row">
+        <div class="stat-box">
+          <div class="stat-value">24</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">12</div>
+          <div class="stat-label">Templates</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">98%</div>
+          <div class="stat-label">Responsive</div>
+        </div>
+      </section>
+
+      <section class="card-grid">
+        <article class="card">
+          <div class="card-top">
+            <h3>Card One</h3>
+            <p>Sample text inside the first card item.</p>
+          </div>
+          <div class="card-footer">
+            <span class="tag">Layout</span>
+            <a class="card-link" href="#">Open</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Card Two</h3>
+            <p>Sample text inside the second card item with slightly extra content to keep heights matched.</p>
+          </div>
+          <div class="card-footer">
+            <span class="tag">Cards</span>
+            <a class="card-link" href="#">Open</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Card Three</h3>
+            <p>Sample text inside the third card item.</p>
+          </div>
+          <div class="card-footer">
+            <span class="tag">Header</span>
+            <a class="card-link" href="#">Open</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Card Four</h3>
+            <p>Sample text inside the fourth card item.</p>
+          </div>
+          <div class="card-footer">
+            <span class="tag">Sidebar</span>
+            <a class="card-link" href="#">Open</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Card Five</h3>
+            <p>Sample text inside the fifth card item.</p>
+          </div>
+          <div class="card-footer">
+            <span class="tag">Stats</span>
+            <a class="card-link" href="#">Open</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Card Six</h3>
+            <p>Sample text inside the sixth card item.</p>
+          </div>
+          <div class="card-footer">
+            <span class="tag">Footer</span>
+            <a class="card-link" href="#">Open</a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>FlexSite 2026</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Support</a>
+    </div>
+  </footer>
+</body>
+</html>
